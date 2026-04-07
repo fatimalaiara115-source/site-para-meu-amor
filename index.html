@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Meu Amor 💕</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffeef8, #ffd6e7, #ffc2d1);
+      min-height: 100vh;
+      color: #5a2a42;
+      overflow-x: hidden;
+    }
+
+    /* Corações flutuando no fundo */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 8s infinite ease-in;
+      opacity: 0.6;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 20px 0 10px;
+      text-shadow: 2px 2px #fff;
+    }
+    h1 span {
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    .btn {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 8px;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+    }
+    .btn:hover {
+      background: #ff1493;
+      transform: translateY(-2px);
+    }
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Jogo: Pegue o Coração */
+    #gameArea {
+      width: 100%;
+      height: 300px;
+      background: #fff0f6;
+      border: 3px dashed #ff69b4;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+    #player {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      font-size: 35px;
+      transform: translateX(-50%);
+      transition: left 0.1s;
+    }
+    .item {
+      position: absolute;
+      font-size: 28px;
+      animation: fall linear;
+    }
+    @keyframes fall {
+      from { top: -40px; }
+      to { top: 320px; }
+    }
+
+    #score {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    /* Mensagem surpresa */
+    #surpresa {
+      display: none;
+      font-size: 1.1rem;
+      margin-top: 15px;
+    }
+    .show {
+      display: block !important;
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <h1>Oi, meu amor <span>💖</span></h1>
+    
+    <div class="card">
+      <p>Fiz esse cantinho só pra você. Tem declaração, botão fofo e até um joguinho 👇</p>
+      <button class="btn" onclick="mostrarSurpresa()">Clique aqui 💌</button>
+      <div id="surpresa">
+        Eu te amo muito! Obrigada por ser meu player 1 na vida 🥰🎮<br>
+        Agora joga aí embaixo pra ganhar meu coração 👇
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Joguinho: Pegue Meu Coração</h2>
+      <p>Use os botões pra mover e pegue os 💖. Desvie das 💔!</p>
+      <div id="score">Pontos: 0</div>
+      <div id="gameArea">
+        <div id="player">😘</div>
+      </div>
+      <button class="btn" onclick="mover(-30)">⬅️</button>
+      <button class="btn" onclick="mover(30)">➡️</button>
+      <button class="btn" onclick="iniciarJogo()">Começar/Reiniciar 🎮</button>
+    </div>
+
+    <div class="card">
+      <p>Feito com muito amor por mim, pra você 💕</p>
+    </div>
+  </div>
+
+  <script>
+    // Corações no fundo
+    const heartsDiv = document.getElementById('hearts');
+    function criarCoracao() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💗';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+      heartsDiv.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(criarCoracao, 400);
+
+    // Botão surpresa
+    function mostrarSurpresa() {
+      document.getElementById('surpresa').classList.add('show');
+    }
+
+    // Jogo
+    let score = 0;
+    let gameRunning = false;
+    let gameInterval;
+    const player = document.getElementById('player');
+    const gameArea = document.getElementById('gameArea');
+    let playerPos = 50;
+
+    function mover(dir) {
+      playerPos += dir;
+      if (playerPos < 5) playerPos = 5;
+      if (playerPos > 95) playerPos = 95;
+      player.style.left = playerPos + '%';
+    }
+
+    function iniciarJogo() {
+      clearInterval(gameInterval);
+      score = 0;
+      gameRunning = true;
+      document.getElementById('score').innerText = 'Pontos: 0';
+      gameArea.querySelectorAll('.item').forEach(e => e.remove());
+      gameInterval = setInterval(criarItem, 800);
+    }
+
+    function criarItem() {
+      if (!gameRunning) return;
+      const item = document.createElement('div');
+      item.classList.add('item');
+      const isGood = Math.random() > 0.3;
+      item.innerHTML = isGood ? '💖' : '💔';
+      item.style.left = Math.random() * 90 + '%';
+      item.style.animationDuration = (Math.random() * 1 + 2) + 's';
+      gameArea.appendChild(item);
+
+      const checkCollision = setInterval(() => {
+        const itemRect = item.getBoundingClientRect();
+        const playerRect = player.getBoundingClientRect();
+        
+        if (itemRect.bottom >= playerRect.top &&
+            itemRect.left < playerRect.right &&
+            itemRect.right > playerRect.left) {
+          
+          if (isGood) {
+            score++;
+            navigator.vibrate?.(50); // vibra no celular se pegar coração
+          } else {
+            score = Math.max(0, score - 2);
+            gameArea.style.background = '#ffcccc';
+            setTimeout(() => gameArea.style.background = '#fff0f6', 100);
+          }
+          document.getElementById('score').innerText = 'Pontos: ' + score;
+          item.remove();
+          clearInterval(checkCollision);
+
+          if (score >= 10) {
+            gameRunning = false;
+            clearInterval(gameInterval);
+            setTimeout(() => alert('Você ganhou meu coração! 💘 Eu te amo!'), 100);
+          }
+        }
+
+        if (itemRect.top > window.innerHeight) {
+          item.remove();
+          clearInterval(checkCollision);
+        }
+      }, 50);
+    }
+
+    // Controle por toque - arrastar na área do jogo
+    let startX = 0;
+    gameArea.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+    gameArea.addEventListener('touchmove', e => {
+      let diff = e.touches[0].clientX - startX;
+      if (Math.abs(diff) > 20) {
+        mover(diff > 0 ? 15 : -15);
+        startX = e.touches[0].clientX;
+      }
+    });
+  </script>
+</body>
+</html>
